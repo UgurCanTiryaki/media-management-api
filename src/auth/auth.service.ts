@@ -31,7 +31,7 @@ export class AuthService {
 
   async login(user: UserDocument) {
     const refreshToken = await this.jwtService.signAsync(
-      { sub: user._id, type: 'refresh' },
+      { sub: user._id, email: user.email, type: 'refresh' },
       {
         secret: this.configService.get('JWT_REFRESH_SECRET'),
         expiresIn: '7d',
