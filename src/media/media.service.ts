@@ -6,6 +6,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Media, MediaDocument } from './schemas/media.schema';
 import { UserDocument } from 'src/users/schemas/users.schema';
 import { UsersService } from 'src/users/users.service';
+import { unlink } from 'fs/promises';
 
 @Injectable()
 export class MediaService {
@@ -51,5 +52,10 @@ export class MediaService {
     }
 
     return media.save();
+  }
+
+  async deleteMedia(media: MediaDocument) {
+    await unlink(media.filePath);
+    return this.mediaModel.findByIdAndDelete(media._id).exec();
   }
 }

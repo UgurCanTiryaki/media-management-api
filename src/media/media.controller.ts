@@ -4,6 +4,7 @@ import { type Response } from 'express';
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Post,
   Res,
@@ -80,5 +81,11 @@ export class MediaController {
     @Body() dto: UpdatePermissionsDto,
   ) {
     return this.mediaService.updatePermissions(media, dto.userId, dto.action);
+  }
+
+  @Delete(':id')
+  @UseGuards(JwtAuthGuard, MediaFetchGuard, MediaOwnerGuard)
+  deleteMedia(@CurrentMedia() media: MediaDocument) {
+    return this.mediaService.deleteMedia(media);
   }
 }
