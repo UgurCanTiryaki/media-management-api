@@ -13,6 +13,7 @@ import { Media, MediaSchema } from './schemas/media.schema';
 import { MediaFetchGuard } from './guards/media-fetch.guard';
 import { MediaAccessGuard } from './guards/media-access.guard';
 import { MediaOwnerGuard } from './guards/media-owner.guard';
+import { UsersModule } from 'src/users/users.module';
 
 @Module({
   imports: [
@@ -40,6 +41,7 @@ import { MediaOwnerGuard } from './guards/media-owner.guard';
       inject: [ConfigService],
     }),
     MongooseModule.forFeature([{ name: Media.name, schema: MediaSchema }]),
+    UsersModule,
   ],
   controllers: [MediaController],
   providers: [MediaService, MediaFetchGuard, MediaAccessGuard, MediaOwnerGuard],
