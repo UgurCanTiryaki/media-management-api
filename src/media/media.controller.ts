@@ -17,7 +17,7 @@ import { MediaService } from './media.service';
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
 import { CurrentUser } from 'src/common/decorators/current-user.decorator';
 import { type UserDocument } from 'src/users/schemas/users.schema';
-import { MediaAccessGuard } from './guards/media-access';
+import { MediaAccessGuard } from './guards/media-access.guard';
 import { CurrentMedia } from 'src/common/decorators/current-media.decorator';
 import { type MediaDocument } from './schemas/media.schema';
 
