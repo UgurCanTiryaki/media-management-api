@@ -6,6 +6,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Media, MediaDocument } from './schemas/media.schema';
 import { UserDocument } from 'src/users/schemas/users.schema';
 import { UsersService } from 'src/users/users.service';
+import { PermissionAction } from './dto/permissions.dto';
 import { unlink } from 'fs/promises';
 
 @Injectable()
@@ -34,14 +35,14 @@ export class MediaService {
   async updatePermissions(
     media: MediaDocument,
     userId: string,
-    action: 'add' | 'remove',
+    action: PermissionAction,
   ) {
     const userExists = await this.usersService.findById(userId);
     if (!userExists) {
       throw new NotFoundException('User not found');
     }
 
-    if (action === 'add') {
+    if (action === PermissionAction.ADD) {
       if (!media.allowedUserIds.some((id) => id.equals(userId))) {
         media.allowedUserIds.push(new mongoose.Types.ObjectId(userId));
       }
