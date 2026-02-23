@@ -20,4 +20,8 @@ export class MediaService {
 
     return createdMedia.save();
   }
+
+  async getMyMedia(user: UserDocument) {
+    return this.mediaModel.find({ ownerId: user._id }).exec();
+  }
 }
