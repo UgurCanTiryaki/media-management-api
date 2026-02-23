@@ -30,4 +30,10 @@ export class UsersService {
   async findById(id: string): Promise<UserDocument | null> {
     return await this.userModel.findOne({ id }).exec();
   }
+
+  getMe(user: UserDocument) {
+    const { passwordHash: _, ...rest } = user.toObject();
+
+    return rest;
+  }
 }
