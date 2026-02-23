@@ -10,10 +10,13 @@ import {
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
 import { CurrentUser } from 'src/common/decorators/current-user.decorator';
 import { type UserDocument } from './schemas/users.schema';
+import { UsersService } from './users.service';
 
 @ApiTags('Users')
 @Controller('users')
 export class UsersController {
+  constructor(private usersService: UsersService) {}
+
   @Get('me')
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
@@ -31,6 +34,6 @@ export class UsersController {
   })
   @ApiUnauthorizedResponse({ description: 'Missing or invalid access token' })
   getMe(@CurrentUser() user: UserDocument) {
-    return user;
+    return this.usersService.getMe(user);
   }
 }

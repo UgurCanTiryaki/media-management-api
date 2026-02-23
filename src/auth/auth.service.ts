@@ -34,7 +34,7 @@ export class AuthService {
       { sub: user._id, email: user.email, type: 'refresh' },
       {
         secret: this.configService.get('JWT_REFRESH_SECRET'),
-        expiresIn: '7d',
+        expiresIn: '30d',
       },
     );
 
@@ -42,7 +42,7 @@ export class AuthService {
       { sub: user._id, email: user.email, type: 'access' },
       {
         secret: this.configService.get('JWT_ACCESS_SECRET'),
-        expiresIn: '7d',
+        expiresIn: '15m',
       },
     );
 

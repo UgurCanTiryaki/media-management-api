@@ -17,7 +17,7 @@ export class MediaService {
 
   async uploadFile(file: Express.Multer.File, user: UserDocument) {
     const createdMedia = new this.mediaModel({
-      fileName: file.filename,
+      fileName: file.originalname,
       filePath: file.path,
       mimeType: file.mimetype,
       size: file.size,

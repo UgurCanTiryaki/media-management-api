@@ -5,13 +5,7 @@ import {
   Injectable,
 } from '@nestjs/common';
 
-import { UserDocument } from 'src/users/schemas/users.schema';
-import { MediaDocument } from '../schemas/media.schema';
-
-interface MediaRequest extends Request {
-  user: UserDocument;
-  media: MediaDocument;
-}
+import { MediaRequest } from '../interfaces/media-request.interface';
 
 @Injectable()
 export class MediaOwnerGuard implements CanActivate {

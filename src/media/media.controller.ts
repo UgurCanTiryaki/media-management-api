@@ -93,7 +93,7 @@ export class MediaController {
   }
 
   @Get(':id')
-  @UseGuards(MediaAccessGuard)
+  @UseGuards(MediaFetchGuard, MediaAccessGuard)
   @ApiOperation({ summary: 'Get media metadata by ID' })
   @ApiParam({ name: 'id', description: 'Media ObjectId' })
   @ApiOkResponse({ schema: mediaSchema })
@@ -104,7 +104,7 @@ export class MediaController {
   }
 
   @Get(':id/download')
-  @UseGuards(JwtAuthGuard, MediaFetchGuard, MediaAccessGuard)
+  @UseGuards(MediaFetchGuard, MediaAccessGuard)
   @ApiOperation({ summary: 'Download media file as an attachment' })
   @ApiParam({ name: 'id', description: 'Media ObjectId' })
   @ApiOkResponse({ description: 'Binary file stream (image/jpeg)' })
@@ -125,7 +125,7 @@ export class MediaController {
   }
 
   @Get(':id/permissions')
-  @UseGuards(JwtAuthGuard, MediaFetchGuard, MediaOwnerGuard)
+  @UseGuards(MediaFetchGuard, MediaOwnerGuard)
   @ApiOperation({ summary: 'Get list of users permitted to access the media' })
   @ApiParam({ name: 'id', description: 'Media ObjectId' })
   @ApiOkResponse({
@@ -138,7 +138,7 @@ export class MediaController {
   }
 
   @Post(':id/permissions')
-  @UseGuards(JwtAuthGuard, MediaFetchGuard, MediaOwnerGuard)
+  @UseGuards(MediaFetchGuard, MediaOwnerGuard)
   @ApiOperation({
     summary: 'Add or remove a user from the media permissions list',
   })
@@ -157,7 +157,7 @@ export class MediaController {
   }
 
   @Delete(':id')
-  @UseGuards(JwtAuthGuard, MediaFetchGuard, MediaOwnerGuard)
+  @UseGuards(MediaFetchGuard, MediaOwnerGuard)
   @ApiOperation({ summary: 'Delete a media file (owner only)' })
   @ApiParam({ name: 'id', description: 'Media ObjectId' })
   @ApiOkResponse({
