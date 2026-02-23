@@ -39,10 +39,10 @@ export class AuthService {
     );
 
     const accessToken = await this.jwtService.signAsync(
-      { sub: user._id, type: 'access' },
+      { sub: user._id, email: user.email, type: 'access' },
       {
         secret: this.configService.get('JWT_ACCESS_SECRET'),
-        expiresIn: '15m',
+        expiresIn: '7d',
       },
     );
 

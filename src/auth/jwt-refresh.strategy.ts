@@ -8,7 +8,10 @@ import { UserDocument } from 'src/users/schemas/users.schema';
 import { UsersService } from 'src/users/users.service';
 
 @Injectable()
-export class JwtRefreshStrategy extends PassportStrategy(Strategy) {
+export class JwtRefreshStrategy extends PassportStrategy(
+  Strategy,
+  'jwt-refresh',
+) {
   constructor(
     private userService: UsersService,
     configService: ConfigService,
