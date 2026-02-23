@@ -2,6 +2,7 @@ import { createReadStream } from 'fs';
 import { type Response } from 'express';
 
 import {
+  Body,
   Controller,
   Get,
   Post,
@@ -20,6 +21,9 @@ import { type UserDocument } from 'src/users/schemas/users.schema';
 import { MediaAccessGuard } from './guards/media-access.guard';
 import { CurrentMedia } from 'src/common/decorators/current-media.decorator';
 import { type MediaDocument } from './schemas/media.schema';
+import { MediaFetchGuard } from './guards/media-fetch.guard';
+import { MediaOwnerGuard } from './guards/media-owner.guard';
+import { UpdatePermissionsDto } from './dto/permissions.dto';
 
 @Controller('media')
 @UseGuards(JwtAuthGuard)
@@ -48,7 +52,7 @@ export class MediaController {
   }
 
   @Get(':id/download')
-  @UseGuards(JwtAuthGuard, MediaAccessGuard)
+  @UseGuards(JwtAuthGuard, MediaFetchGuard, MediaAccessGuard)
   downloadMedia(
     @CurrentMedia() media: MediaDocument,
     @Res({ passthrough: true }) res: Response,
@@ -61,5 +65,20 @@ export class MediaController {
     });
 
     return new StreamableFile(stream);
+  }
+
+  @Get(':id/permissions')
+  @UseGuards(JwtAuthGuard, MediaFetchGuard, MediaOwnerGuard)
+  getPermissions(@CurrentMedia() media: MediaDocument) {
+    return { allowedUserIds: media.allowedUserIds };
+  }
+
+  @Post(':id/permissions')
+  @UseGuards(JwtAuthGuard, MediaFetchGuard, MediaOwnerGuard)
+  updatePermissions(
+    @CurrentMedia() media: MediaDocument,
+    @Body() dto: UpdatePermissionsDto,
+  ) {
+    return this.mediaService.updatePermissions(media, dto.userId, dto.action);
   }
 }

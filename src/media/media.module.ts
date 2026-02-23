@@ -10,6 +10,9 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { MediaController } from './media.controller';
 import { MediaService } from './media.service';
 import { Media, MediaSchema } from './schemas/media.schema';
+import { MediaFetchGuard } from './guards/media-fetch.guard';
+import { MediaAccessGuard } from './guards/media-access.guard';
+import { MediaOwnerGuard } from './guards/media-owner.guard';
 
 @Module({
   imports: [
@@ -39,6 +42,6 @@ import { Media, MediaSchema } from './schemas/media.schema';
     MongooseModule.forFeature([{ name: Media.name, schema: MediaSchema }]),
   ],
   controllers: [MediaController],
-  providers: [MediaService],
+  providers: [MediaService, MediaFetchGuard, MediaAccessGuard, MediaOwnerGuard],
 })
 export class MediaModule {}

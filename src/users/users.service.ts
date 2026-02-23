@@ -26,4 +26,8 @@ export class UsersService {
   async findByEmail(email: string): Promise<UserDocument | null> {
     return await this.userModel.findOne({ email }).exec();
   }
+
+  async findById(id: string): Promise<UserDocument | null> {
+    return await this.userModel.findOne({ id }).exec();
+  }
 }
